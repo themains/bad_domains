@@ -1,0 +1,24 @@
+# Generated from https://github.com/soodoku/soodoku.github.io/blob/main/research/catalog.json
+# Edit the catalog, not this file.
+cff-version: 1.2.0
+message: If you use these materials, please cite the paper.
+title: "Replication materials for: Bad Domains: Exposure to Malicious Content Online"
+authors:
+  - given-names: "Lucas"
+    family-names: "Shen"
+  - given-names: "Gaurav"
+    family-names: "Sood"
+repository-code: "https://github.com/themains/bad_domains"
+url: "https://gsood.com/research/bad-domains-exposure-to-malicious-content-online/"
+preferred-citation:
+  type: article
+  title: "Bad Domains: Exposure to Malicious Content Online"
+  authors:
+    - given-names: "Lucas"
+      family-names: "Shen"
+    - given-names: "Gaurav"
+      family-names: "Sood"
+  journal: "Information, Communication & Society"
+  year: 2026
+  doi: "10.1080/1369118X.2026.2665253"
+  url: "https://doi.org/10.1080/1369118X.2026.2665253"
