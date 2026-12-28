@@ -10,6 +10,7 @@ _*.ipynb
 *xlsx
 **/*.tar.gz
 **/*.csv*
+realityMine_web_*.parquet
 **/*.xls
 **/*.xlsx
 gsb_api_key.txt
