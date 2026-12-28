@@ -15,11 +15,11 @@ In all, **51% of respondents (582 of 1,134)** visited at least one malicious dom
 | Minutes spent on malicious sites | 14 | 0 | 2 | 37 | 206 |
 | Unique suspicious sites | 3 | 2 | 4 | 10 | 18 |
 
-Values are rounded to whole numbers, as in the paper.
+Values are rounded to whole numbers, as in the paper. The reported visits and minutes combine page records and device sessions that cover some of the same browsing. Counting pages alone leaves the number of distinct sites unchanged. Recomputing visits and minutes on malicious sites requires the original domain classifications.
 
 #### Number of unique malicious websites visited, by demographic group
 
-On average, men visited more malicious websites than women, African Americans more than other racial and ethnic groups, and people with less education more than those with a college or postgraduate degree. The mean was highest for respondents under 25 and lowest for those aged 35–49. Differences at the median narrowed after accounting for the total number of website visits, including repeat visits.
+On average, men visited more malicious websites than women, African Americans more than other racial and ethnic groups, and people with less education more than those with a college or postgraduate degree. The mean was highest for respondents under 25 and lowest for those aged 35–49. The [page-based regressions](https://github.com/themains/bad_domains/blob/5712b8346b4e621969498e4782b7753ce2e81818/scripts/visits.md) count each page with a recorded domain as one visit, including repeat visits.
 
 | Group | Respondents | Mean | Median | 75th percentile | 95th percentile |
 |:---|---:|---:|---:|---:|---:|
@@ -44,7 +44,7 @@ On average, men visited more malicious websites than women, African Americans mo
 | 50–64 | 288 | 2.4 | 1 | 2 | 10.0 |
 | 65+ | 268 | 1.7 | 1 | 2 | 7.0 |
 
-[^exposure]: A single visit may be enough for a malicious site to cause harm, so we count each domain once per person. A [separate analysis](scripts/08_demo_differences.R) measures distinct malicious domains per 100 website visits. Repeat visits count toward total visits without adding another distinct domain.
+[^exposure]: A single visit may be enough for a malicious site to cause harm, so we count each domain once per person. A separate analysis measures distinct malicious domains per 100 website visits. Repeat visits count toward total visits without adding another distinct domain.
 
 #### Data
 
