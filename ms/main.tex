@@ -179,7 +179,7 @@ Much of the understanding of who is susceptible is based on self-reported survey
 \section{Data}\label{sec:data}
 \subsection{Sample}
 % \addcontentsline{toc}{section}{\nameref{sec:data}}
-We use data from YouGov to measure exposure to malicious content \citep{data-dataverse, ss-adult}. YouGov maintains a large panel that it recruits using various methods. YouGov incentivizes panelists to respond to surveys using points that can be redeemed for various things. YouGov uses matched sampling to construct the survey sample. It draws a random sample from a large synthetic representative sampling frame, finds respondents matching the sampled individuals from its panel, and invites them to take the survey. Non-responders are substituted with similar others. For data on how well YouGov is able to approximate a random sample, see \citet{rivers2009}. More pertinently, our sample is broadly representative of the US population. \cref{si:yg-cps} shows the comparison between our sample and the Current Population Survey (CPS) \citep{cps} on key demographic variables. Gender distributions are nearly identical, with less than a percentage point difference. Distributions of racial groups also correspond closely, with 63.5\% Whites in the YouGov versus 67.3\% in CPS, and Hispanics, Blacks, and ``Other'' differing by a few percentage points. The distribution of education in the sample closely corresponds with the population distribution, with differences of no more than two percentage points. We once again see minor differences in age, with average age in the YouGov sample of 48.6 years vs. 49.8 in the CPS. The one major exception to these salutory patterns is geography. Geographically, YouGov underrepresents people in the West (20.2\% vs. 27.4\%) and overrepresents those in the South (42.1\% vs. 37.1\%).
+We use data from YouGov to measure exposure to malicious content \citep{data-dataverse, ss-adult}. YouGov maintains a large panel that it recruits using various methods. YouGov incentivizes panelists to respond to surveys using points that can be redeemed for various things. YouGov uses matched sampling to construct the survey sample. It draws a random sample from a large synthetic representative sampling frame, finds respondents matching the sampled individuals from its panel, and invites them to take the survey. Non-responders are substituted with similar others. For data on how well YouGov is able to approximate a random sample, see \citet{rivers2009}. More pertinently, our sample is broadly representative of the US population. \cref{si:yg-cps} shows the comparison between our sample and the Current Population Survey (CPS) \citep{cps} on key demographic variables. Gender distributions are nearly identical, differing by about one percentage point. Distributions of racial groups also correspond closely, with 63.5\% Whites in the YouGov sample versus 61.9\% in the CPS, and every other group within three percentage points. The education distributions differ by 2.3 percentage points at most. Age distributions are also close, with every age group within two percentage points and an average age of 48.6 years in the YouGov sample vs. 48.1 in the CPS. The main exception is geography. YouGov underrepresents people in the West (20.2\% vs. 23.6\%) and overrepresents those in the South (42.1\% vs. 38.2\%).
 
 \subsection{Browsing Data}
 For our sample, we have de-identified web browsing data tracked via passive metering software installed voluntarily on respondent computers. The software, called RealityMine, captures online visits independent of the browser type or browser-specific privacy settings.
@@ -287,7 +287,7 @@ In addition to content flagged as malicious, we also examine suspicious websites
 
 \cref{tab:demo_mal_bool_summ} reports exposure by race and ethnicity.
 
-Based on means, African Americans appear to be the most exposed, with a mean of 3.2 ($\hat{\sigma} = 8.8$) compared to a mean of less than 1.9 or below for everyone else.
+Based on means, African Americans appear to be the most exposed, with a mean of 3.2 ($\hat{\sigma} = 8.8$) compared to a mean of 1.9 or less for every other group.
 The median is 0 for Whites, Hispanics, and Asians, and 1 for African American and Others. 
 At the median, African Americans and Others visit one unique malicious site, compared to 0 for Whites, Hispanics, and Asians.
 At the 75th percentile, African Americans visit three unique malicious sites compared to 2 for other races. 
@@ -309,7 +309,8 @@ We see a similar pattern for time spent on malicious websites, with a 75th perce
 \centering
     \includegraphics[width=.75\textwidth]{../figs/lowess-unique-mal-birthyr-annotated.pdf}
 \caption{
-Relationship between birth year and the number of unique malicious websites visited using a LOWESS curve. 
+Relationship between birth year and the number of unique malicious websites visited using a LOWESS curve.
+    The curve down-weights outlying respondents. The shaded area is the 95\% confidence interval from 1,000 bootstrap samples.
 }
 \label{fig:lowess-unique-mal-birthyr}
 \end{figure}
@@ -319,6 +320,7 @@ Relationship between birth year and the number of unique malicious websites visi
 More generally, \cref{fig:lowess-unique-mal-birthyr} tracks individuals' exposure to unique malicious websites by birth year to avoid artifacts from binning age groups and offers a more nuanced view \citep{review16yrs}.
 Earlier birth cohorts, particularly those that grew up before the early Internet or digital boom years, show peaks in exposure \citep{simoiu2019told, ic32023}. The steady decrease in exposure and birth year plateaus for those born around when the Internet and digital technology became more mainstream and rose again for the younger cohort who grew up with those technologies. 
 Overall, the demographic most exposed to malicious sites are the very old and the very young, but not dramatically so (note the y-axis scale).\footnote{A winsorized version of \cref{fig:lowess-unique-mal-birthyr} to reduce the influence of outliers influence yields similar conclusions.} 
+The curve down-weights respondents far from it, so it describes the typical respondent. The share visiting any malicious site follows the same pattern, at about 59\% for those born in 1935, 48\% for those born in 1977, and 53\% for those born in 2003. Averages, which depend heavily on the most exposed respondents, differ. Without down-weighting, average exposure is about 1.8 sites for those born in 1935 and 2.6 for those born in 2003, a gap of 0.8 (95\% CI: $-0.5$ to 2.4).
 We later examine whether the degree of online presence explains such differences (\cref{sec:reg-differences}).
 
 In \cref{si:alternate-exposure-measures}, we show the broad patterns hold when looking at duration instead of unique visits.
@@ -399,7 +401,7 @@ Another concern with our measurement is that we code content at a domain level. 
 \section{Conclusion}
 Our study leverages unique data by combining 4.4 million passively observed visits in a natural setting with data on malicious domains, reporting several observations around exposure to malicious content. Over half the participants are exposed to malicious content during the observation period. Even after normalizing for online presence, exposure is uneven across demographics. These findings highlight the new form of digital divide where certain demographics are more vulnerable.
 
-Our panel of individuals is representative. It is slightly younger and slightly overrepresents minorities, but otherwise closely resembles the Current Population Survey sampled in the same year. Moreover, we observe these individuals over a month using passively tracked subdomain-level browsing data, capturing exposure to malicious content through more authentic online browsing behavior in a natural setting than possible with self-reported surveys or crime reports, which often underrepresent incidences of online malicious content due to underreporting.
+Our sample closely resembles the adult population in the Current Population Survey for the same year, apart from overrepresenting the South and underrepresenting the West. Moreover, we observe these individuals over a month using passively tracked subdomain-level browsing data, capturing exposure to malicious content through more authentic online browsing behavior in a natural setting than possible with self-reported surveys or crime reports, which often underrepresent incidences of online malicious content due to underreporting.
 One possible extension of our study is to examine other forms of online vulnerabilities, such as those relating to modern tracking technologies that compromise users' online privacy and that are precursors to unethical use of personal data.
 
 
@@ -446,8 +448,8 @@ One possible extension of our study is to examine other forms of online vulnerab
 \end{adjustbox}
 \caption*{
     Percentage of respondents in each group. YouGov is this study's sample in June 2022.
-    CPS is the Current Population Survey for all months in 2022.
-    The mean age is 48.6 years in the YouGov sample and 49.8 years in the CPS.
+    CPS is adults in the basic monthly Current Population Survey for all months in 2022, weighted by the final person weight.
+    The mean age is 48.6 years in the YouGov sample and 48.1 years in the CPS.
 }
 \end{table}
 
@@ -549,6 +551,7 @@ If people are adept at recognizing malicious content, especially on websites whe
 \end{adjustbox}
 \caption*{\footnotesize 
     The table reports the distribution of dwelling time on 94,730 visits to websites with at least one malicious flag by the number of security vendors flagging the website as malicious.
+    Durations are winsorized at the 99th percentile of all visits (293 seconds).
 }
 \end{table}
 
