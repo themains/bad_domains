@@ -5,7 +5,7 @@ Includes:
 - I/O and file handling:
     * save_mpl_fig
     * save_excelsheet
-    * pandas_to_tex
+    * write_table
     * save_json
     * save_jsongz
     * read_json
@@ -29,11 +29,14 @@ Includes:
     * split_dataframe
     * split_dataframe2
     * calculate_summary_statistics
+    * summarize_distribution
+    * summarize_by_group
 
 - Visualization and plotting:
     * change_barwidth
     * plot_lowess_with_ci
 """
+
 import gzip
 import io
 import json
@@ -188,41 +191,97 @@ def save_excelsheet(
     return None
 
 
-def pandas_to_tex(
-    df: pd.DataFrame, texfile: str, index: bool = False, escape=False, **kwargs: Any
+def write_table(
+    table: pd.DataFrame, path: str, decimals: int = 1, column_format: str = None
 ) -> None:
-    """Save a Pandas dataframe to a LaTeX table fragment.
+    """Write a DataFrame as a complete booktabs tabular.
 
-    Uses the built-in .to_latex() function. Only saves table fragments
-    (equivalent to saving with "fragment" option in estout).
+    The manuscript supplies the caption, label and notes.
 
     Parameters
     ----------
-    df: Pandas DataFrame
-        Table to save to tex.
-    texfile: str
+    table: DataFrame
+        Table with display names in its index and columns. Integer columns are
+        printed without decimals.
+    path: str
         Name of .tex file to save to.
-    index: bool
-        Save index (Default = False).
-    kwargs: any
-        Additional options to pass to .to_latex().
-
-    Returns
-    -------
-    None
+    decimals: int
+        Digits after the decimal point.
+    column_format: str
+        LaTeX column specification (Default = chosen by pandas).
     """
-    if texfile.split(".")[-1] != "tex":
-        texfile += ".tex"
+    integers = table.select_dtypes("integer").columns
+    # A named row index would print an extra, mostly empty header row.
+    table = table.rename_axis([None] * table.index.nlevels)
+    (
+        table.style.format(precision=decimals, thousands=",", escape="latex")
+        .format("{:,}", subset=integers)
+        .format_index(escape="latex", axis=0)
+        .format_index(escape="latex", axis=1)
+        .to_latex(
+            path,
+            hrules=True,
+            column_format=column_format,
+            multicol_align="c",
+            multirow_align="t",
+        )
+    )
 
-    tex_table = df.to_latex(index=index, header=False, escape=escape, **kwargs)
-    tex_table_fragment = "\n".join(tex_table.split("\n")[3:-3])
-    # Remove the last \\ in the tex fragment to prevent the annoying
-    # "Misplaced \noalign" LaTeX error when I use \bottomrule
-    # tex_table_fragment = tex_table_fragment[:-2]
 
-    with open(texfile, "w") as tf:
-        tf.write(tex_table_fragment)
-    return None
+DEMOGRAPHICS = {
+    "Gender": ("gender_lab", {"Female": "Female", "Male": "Male"}),
+    "Race": (
+        "race_lab",
+        {
+            "White": "White",
+            "Hispanic": "Hispanic",
+            "Black": "African American",
+            "Other": "Other",
+            "Asian": "Asian",
+        },
+    ),
+    "Education": (
+        "educ_lab",
+        {
+            "HS or Below": "High school or below",
+            "Some college": "Some college",
+            "College": "College",
+            "Postgrad": "Postgraduate",
+        },
+    ),
+    "Age": (
+        "agegroup_lab",
+        {
+            "<25": "Under 25",
+            "25-34": "25–34",
+            "35-49": "35–49",
+            "50-64": "50–64",
+            "65+": "65+",
+        },
+    ),
+}
+
+
+def summarize_distribution(values, percentiles=(5, 10, 25, 50, 75, 90, 95)):
+    """Mean, SD, range and percentiles of a Series or grouped Series."""
+    summary = values.describe(percentiles=[p / 100 for p in percentiles])
+    summary = summary.to_frame().T if summary.ndim == 1 else summary
+    names = {"count": "N", "mean": "Mean", "std": "SD", "min": "Min", "max": "Max"}
+    names |= {f"{p}%": f"p{p}" for p in percentiles}
+    return summary.rename(columns=names)[
+        ["N", "Mean", "SD", "Min", *(f"p{p}" for p in percentiles), "Max"]
+    ].astype({"N": int})
+
+
+def summarize_by_group(df: pd.DataFrame, value: str) -> pd.DataFrame:
+    """Summarize one respondent-level measure within each demographic group."""
+    panels = {
+        panel: summarize_distribution(df.groupby(column)[value])
+        .loc[list(names)]
+        .rename(index=names)
+        for panel, (column, names) in DEMOGRAPHICS.items()
+    }
+    return pd.concat(panels)
 
 
 def pprint_dict(data: Dict, indent: int = 2) -> None:
