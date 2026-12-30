@@ -38,11 +38,11 @@ On average, men visited more malicious websites than women, African Americans mo
 | College | 255 | 1.5 | 1 | 2 | 6.0 |
 | Postgraduate | 142 | 1.4 | 0 | 1 | 7.0 |
 | **Age** | | | | | |
-| Under 25 | 93 | 2.9 | 1 | 3 | 10.8 |
-| 25–34 | 200 | 1.9 | 0.5 | 2 | 9.0 |
-| 35–49 | 285 | 1.4 | 0 | 2 | 7.0 |
-| 50–64 | 288 | 2.4 | 1 | 2 | 10.0 |
-| 65+ | 268 | 1.7 | 1 | 2 | 7.0 |
+| Under 25 | 106 | 2.7 | 1 | 3 | 9.5 |
+| 25–34 | 200 | 1.9 | 1 | 2 | 9.0 |
+| 35–49 | 291 | 1.5 | 0 | 2 | 7.0 |
+| 50–64 | 280 | 2.3 | 1 | 2 | 10.0 |
+| 65+ | 257 | 1.7 | 1 | 2 | 7.0 |
 
 #### Malicious websites visited, by birth year
 

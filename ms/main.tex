@@ -314,7 +314,7 @@ Relationship between birth year and the number of unique malicious websites visi
 \label{fig:lowess-unique-mal-birthyr}
 \end{figure}
 
-\cref{tab:demo_mal_bool_summ} suggests that exposure to unique malicious websites varies across age groups.\footnote{We group respondents by the age they turned in 2023, calculated as 2023 minus year of birth.} For individuals under 25, the 75th and 90th percentiles are three and seven, respectively, higher than for other age groups (25--34, 35--49, 50--64, 65+). Those aged 35--49 have the lowest mean exposure, with 75th and 90th percentiles of two and four unique sites.
+\cref{tab:demo_mal_bool_summ} suggests that exposure to unique malicious websites varies across age groups.\footnote{We group respondents by the age they reached in 2022, the year we observe them, calculated as 2022 minus year of birth.} For individuals under 25, the 75th and 90th percentiles are 3 and 6.5, respectively, higher than for other age groups (25--34, 35--49, 50--64, 65+). Those aged 35--49 have the lowest mean exposure, with 75th and 90th percentiles of two and four unique sites.
 
 More generally, \cref{fig:lowess-unique-mal-birthyr} tracks individuals' exposure to unique malicious websites by birth year to avoid artifacts from binning age groups and offers a more nuanced view \citep{review16yrs}.
 Earlier birth cohorts, particularly those that grew up before the early Internet or digital boom years, show peaks in exposure \citep{simoiu2019told, ic32023}. The steady decrease in exposure and birth year plateaus for those born around when the Internet and digital technology became more mainstream and rose again for the younger cohort who grew up with those technologies. 
@@ -354,14 +354,14 @@ These estimates mostly confirm the differences found in \cref{tab:demo_mal_bool_
 As reported earlier, women, on average, visit fewer unique malicious sites than men. Relative to White Americans, African American individuals are more exposed. Other racial groups have no detectable differences. As suggested in \cref{tab:demo_mal_bool_summ}, those with postgraduate degrees are less exposed than those with high school diplomas or below.
 The estimates suggest that these differences also extend to those with college degrees. 
 
-The age differences are imprecisely estimated. After adjusting for online presence (the even-numbered columns), we estimate that those aged 65 and over visited 1.82 fewer unique malicious sites than those under 25 (SE $=0.96$, Column 8). After further adjustment for gender, race, and education, the estimate is 1.52 fewer sites (SE $=0.90$, Column 10).\footnote{Using 2022, the year of observation, instead of 2023 to form the age groups gives a difference of 1.28 fewer sites (SE $=0.80$) in Column 10.}
+The age differences are imprecisely estimated. After adjusting for online presence (the even-numbered columns), we estimate that those aged 65 and over visited 1.53 fewer unique malicious sites than those under 25 (SE $=0.86$, Column 8). After further adjustment for gender, race, and education, the estimate is 1.28 fewer sites (SE $=0.80$, Column 10), which is not distinguishable from zero at the 10\% level.
 
 Adjusting for all demographic baselines at once (Columns 9--10) does not substantially change the estimates of group differences.
 As anticipated, the total number of visits is a strong and consistent predictor of exposure. Over most of the observed range, those who make more visits encounter more malicious sites.
 The squared term is negative, indicating diminishing marginal effects as the total number of visits increases.
 
 Overall, formally adjusting for demographics and online presence in \cref{tab:reg-number-unique-mal} confirms that demographics matter in explaining exposure to malicious content.
-However, the low $R^2$ values (at most 0.102) remind us how little of the variation in exposure is explained by demographics and online presence.
+However, the low $R^2$ values (at most 0.100) remind us how little of the variation in exposure is explained by demographics and online presence.
 
 \section{Discussion}\label{sec:discussion}
 % \addcontentsline{toc}{section}{\nameref{sec:discussion}}
@@ -378,7 +378,7 @@ Lastly, we examine exposure by age and find a nuanced U-shaped relationship.
 The curve in \cref{fig:lowess-unique-mal-birthyr} rises at both ends, particularly for the earliest birth cohorts \citep{review16yrs, ic32023}. This finding is consistent with studies observing that the older demographic is more aggressively targeted and vulnerable, perhaps because of lower digital literacy and higher financial resources \citep{simoiu2019told, whitty2019, simoiu2020targeted, ic32023}.
 The youngest demographics' high exposure is also consistent with their more frequent online presence and impulsive behavior \citep{policing}.
 \cite{review16yrs} find mixed evidence from a review of studies on age and susceptibility to phishing. \cref{fig:lowess-unique-mal-birthyr} shows that the relationship between age and exposure is indeed nuanced.
-When we group respondents by age as in \cref{tab:demo_mal_bool_summ}, however, those aged 65 and over visited 1.7 unique malicious sites on average, compared to 2.9 for those under 25.
+When we group respondents by age as in \cref{tab:demo_mal_bool_summ}, however, those aged 65 and over visited 1.7 unique malicious sites on average, compared to 2.7 for those under 25.
 The digital environment individuals grow up in might explain their vulnerability to malicious online content.
 As ``digital natives'', those 35 and below are well-versed in online interactions, but this familiarity and propensity for online interactions might also explain increased online risk relative to older cohorts who grew up before the early internet \citep{review16yrs}.
 Once we adjust for demographics and online presence, the youngest group has the highest estimated exposure, though the age differences are imprecise.
