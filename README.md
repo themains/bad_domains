@@ -10,16 +10,16 @@ In all, **51% of respondents (582 of 1,134)** visited at least one malicious dom
 
 | Measure per person | Mean | Median | 75th percentile | 95th percentile | 99th percentile |
 |:---|---:|---:|---:|---:|---:|
-| Unique malicious sites | 2 | 1 | 2 | 8 | 16 |
-| Visits to malicious sites | 21 | 2 | 9 | 73 | 265 |
-| Minutes spent on malicious sites | 14 | 0 | 2 | 37 | 206 |
-| Unique suspicious sites | 3 | 2 | 4 | 10 | 18 |
+| Unique malicious sites | 1.9 | 1 | 2 | 8 | 16 |
+| Visits to malicious sites | 13.0 | 1 | 5 | 48.3 | 164.4 |
+| Minutes on malicious sites | 6.9 | 0 | 1.3 | 20.9 | 112.0 |
+| Unique suspicious sites | 2.9 | 2 | 4 | 10 | 17.7 |
 
-Values are rounded to whole numbers, as in the paper. The reported visits and minutes combine page records and device sessions that cover some of the same browsing. Counting pages alone leaves the number of distinct sites unchanged. Recomputing visits and minutes on malicious sites requires the original domain classifications.
+A visit is one page with a recorded domain in the RealityMine web export. The separate desktop and mobile exports summarize sessions whose pages are already in the web export. The journal article combines all three, so its visit and time figures are higher (a mean of 21 visits and 14 minutes on malicious sites). The number of distinct sites is the same either way.
 
 #### Number of unique malicious websites visited, by demographic group
 
-On average, men visited more malicious websites than women, African Americans more than other racial and ethnic groups, and people with less education more than those with a college or postgraduate degree. The mean was highest for respondents under 25 and lowest for those aged 35–49. The [page-based regressions](https://github.com/themains/bad_domains/blob/5712b8346b4e621969498e4782b7753ce2e81818/scripts/visits.md) count each page with a recorded domain as one visit, including repeat visits.
+On average, men visited more malicious websites than women, African Americans more than other racial and ethnic groups, and people with less education more than those with a college or postgraduate degree. The mean was highest for respondents under 25 and lowest for those aged 35–49. The [regressions](tabs/demo_differences_ols.tex) adjust for total visits.
 
 | Group | Respondents | Mean | Median | 75th percentile | 95th percentile |
 |:---|---:|---:|---:|---:|---:|
@@ -54,13 +54,19 @@ On average, men visited more malicious websites than women, African Americans mo
 
 #### Scripts
 
-* [Prepare YouGov domains for VirusTotal](scripts/01_rank-chunk.ipynb)
+Place the RealityMine web export and `payloads_json.tar.gz` in `data/`, then run the scripts in order from `scripts/`.
+
+* [Count page visits](scripts/00_build_page_visits.py)
+* [List domains for VirusTotal](scripts/01_rank-chunk.ipynb)
 * [Query VirusTotal](scripts/02_query_virustotal.ipynb)
   * [Query VirusTotal via proxy](scripts/02a_query_virustotal_proxy.nbconvert.ipynb)
-* [Aggregate and parse VirusTotal results](scripts/03_agg_parse_virustotal.ipynb)
+* [Parse VirusTotal responses](scripts/03_agg_parse_virustotal.ipynb)
 * [Construct respondent-level measures](scripts/06_ind_data.ipynb)
 * [Summarize exposure overall and by demographic group](scripts/07_exposure_unique_malicious.ipynb)
-* [Estimate demographic differences](scripts/08_demo_differences.R)
+* [Estimate demographic differences](scripts/08_demo_differences.R) (run from the repository root)
+* [Time on malicious sites](scripts/11_dwelling_time_malicious_visits.ipynb), [by number of flags](scripts/12_maliciousness_duration.ipynb)
+* [Repeat visits and concentration](scripts/13_singleton_concentration.ipynb)
+* [Time of day](scripts/14_tod.ipynb)
 
 #### Authors
 
