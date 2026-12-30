@@ -137,6 +137,7 @@
 
 \date{\today}
 
+\input{../tabs/numbers}
 \begin{document}
 \pagenumbering{roman}
 \maketitle
@@ -200,15 +201,12 @@ We count each page with a recorded domain as one visit, including repeat visits 
 \caption{Top domain categories of malicious websites across security vendors}
 \label{tab:top15_malicious_categories}
 \begin{adjustbox}{max width=1\textwidth}
-\input{../tabs/top15_malicious_categories}
+\input{../tabs/malicious_categories}
 \end{adjustbox}
 \caption*{
     \ssmall
-    Table reports the top 15 domain categories of malicious sites (n = 1128) from four security vendors (Forcepoint ThreatSeeker, alphaMountain, Sophos, and Bitdefender) and YouGov.
-    
-    Each column lists the categories and their corresponding percentage (\%) of malicious websites identified by the vendor. 
-    
-    The \% percentage columns indicate the proportion of the 1128 malicious websites classified into each category by the respective security vendor.
+    The 15 most common categories of malicious sites according to four security vendors (Forcepoint ThreatSeeker, alphaMountain, Sophos, and Bitdefender) and YouGov.
+    Each percentage is a share of the malicious sites that the source categorizes: Forcepoint 749, alphaMountain 806, Sophos 458, Bitdefender 607, and YouGov 335, out of 1,128.
 }
 \end{table}
 
@@ -222,9 +220,9 @@ We use VirusTotal, a Google subsidiary, to measure the presence of malicious con
 
 \section{Exposure to Malicious Content}\label{sec:aggregate}
 
-Over the month-long observation period, 51\% of the sample visited at least one malicious website. Visits to malicious sites are short: 31\% last one second or less and 56\% last five seconds or less, compared to 21\% and 47\% for non-malicious sites (\cref{sec:dwelling-time}). However, time on a site does not fall steadily with the number of vendors flagging it (\cref{sec:dwelling-time-by-maliciousness}). Of the 582 visitors to malicious sites, 425 (73\%) loaded pages on the same malicious domain more than once, and 244 (42\%) did so on different days (\cref{sec:singleton}).
+Over the month-long observation period, 51\% of the sample visited at least one malicious website. Visits to malicious sites are short: \MaliciousOneSecond{} last one second or less and \MaliciousFiveSeconds{} last five seconds or less, compared to \CleanOneSecond{} and \CleanFiveSeconds{} for non-malicious sites (\cref{sec:dwelling-time}). However, time on a site does not fall steadily with the number of vendors flagging it (\cref{sec:dwelling-time-by-maliciousness}). Of the 582 visitors to malicious sites, \RepeatVisitors{} (\RepeatVisitorShare{}) loaded pages on the same malicious domain more than once, and \ReturnVisitors{} (\ReturnVisitorShare{}) did so on different days (\cref{sec:singleton}).
 
-Among the 582 visitors to malicious sites, 48\% have a Gini coefficient below 0.1 for malicious sites, compared to 1.0\% of the 1,134 respondents for non-malicious sites. The coefficient measures how unevenly visits are distributed across sites. Of the 282 people below 0.1 for malicious sites, 219 visited only one such site, giving them a coefficient of zero (\cref{sec:concentration}). Lastly, the typical visitor is no more likely to visit malicious sites than other sites during private hours (7 pm--3 am, \cref{sec:time-of-day}).
+Among the 582 visitors to malicious sites, \LowGiniShare{} have a Gini coefficient below 0.1 for malicious sites, compared to \CleanLowGiniShare{} of the 1,134 respondents for non-malicious sites. The coefficient measures how unevenly visits are distributed across sites. Of the \LowGini{} people below 0.1 for malicious sites, \OneSiteVisitors{} visited only one such site, giving them a coefficient of zero (\cref{sec:concentration}). Lastly, the typical visitor is no more likely to visit malicious sites than other sites during private hours (7 pm--3 am, \cref{sec:time-of-day}).
 
 \begin{table}[ht] 
 \centering 
@@ -235,7 +233,7 @@ Among the 582 visitors to malicious sites, 48\% have a Gini coefficient below 0.
 \caption{Exposure to malicious and suspicious websites}
 \label{tab:summ_exposure}
 \begin{adjustbox}{max width=\textwidth}
-\input{../tabs/summ_exposure}
+\input{../tabs/exposure}
 \end{adjustbox}
 \caption*{\footnotesize 
     Note: The table reports four measures of exposure to malicious content:
@@ -253,7 +251,7 @@ The percentile statistics highlight the concentrated nature of exposure to malic
 
 The number of visits and total time spent exhibit even higher skewness. On average, respondents made 13 visits to malicious sites ($\hat{\sigma} = 76$), with a median of one. The 75th percentile was 5, the 95th percentile 48, and the 99th percentile 164 (\cref{tab:summ_exposure}).
 Similarly, while the mean time spent on malicious sites was 7 minutes ($\hat{\sigma} = 57$), the median is 0, with one user spending 1,440 minutes in total. The 99th percentile of 112 minutes is more than five times the 95th percentile of 21 minutes.
-As \cref{fig:skewness-comparison-minmax} confirms, the number of visits and time spent on malicious sites are more skewed than the number of unique sites visited.
+As \cref{fig:exposure-skewness} confirms, the number of visits and time spent on malicious sites are more skewed than the number of unique sites visited.
 
 In addition to content flagged as malicious, we also examine suspicious websites. A small subset of 1,333 websites (2.1\%) are flagged as suspicious by at least one vendor. A suspicious flag signals a lower threat level than a malicious one, and a site can receive both. Users visit, on average, three ($\hat{\sigma} = 4$) different suspicious websites, the median is two, and the 75th percentile is four. 
 
@@ -298,7 +296,7 @@ Overall, African Americans are the most exposed, while Asians and Others are the
 
 \subsection{Exposure to Malicious Content by Education}\label{sec:educ}
 % \addcontentsline{toc}{subsection}{\nameref{sec:educ}}
-\cref{tab:demo_mal_bool_summ} reports exposure by education. Once again, the patterns at the median are uneven. The median number of unique websites with malicious content visited by postgraduate degree holders or those with some college is zero compared to one for people with a college degree or high school diploma or below. The most discernible and consistent difference is between those with a postgraduate degree or more and others. At the 75th percentile, those with a postgraduate degree visit one unique malicious site compared to two for everyone else. The means confirm that those with postgraduate degrees are the least exposed, with a mean of 1.4 ($\hat{\sigma} = 2.5$) compared to means of 1.5--2.3 for other education levels.
+\cref{tab:demo_mal_bool_summ} reports exposure by education. Once again, the patterns at the median are uneven. The median number of unique websites with malicious content visited by postgraduate degree holders or those with some college or a 2-year degree is zero compared to one for people with a college degree or high school diploma or below. The most discernible and consistent difference is between those with a postgraduate degree or more and others. At the 75th percentile, those with a postgraduate degree visit one unique malicious site compared to two for everyone else. The means confirm that those with postgraduate degrees are the least exposed, with a mean of 1.4 ($\hat{\sigma} = 2.5$) compared to means of 1.5--2.3 for other education levels.
 
 We see a similar pattern for time spent on malicious websites, with a 75th percentile of 0.6 minutes for people with a postgraduate education and 1.1--1.7 minutes for people with less education than that (\cref{tab:demo_mal_minutes_summ}). However, we note that those with ``Some college'' may be current college students, so a potential confound is age. We examine such potential confounds later in \cref{sec:reg-differences}.
 
@@ -307,20 +305,20 @@ We see a similar pattern for time spent on malicious websites, with a 75th perce
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=.75\textwidth]{../figs/lowess-unique-mal-birthyr-annotated.pdf}
+    \includegraphics[width=.75\textwidth]{../figs/exposure_by_birth_year.pdf}
 \caption{
 Relationship between birth year and the number of unique malicious websites visited using a LOWESS curve.
     The curve down-weights outlying respondents. The shaded area is the 95\% confidence interval from 1,000 bootstrap samples.
 }
-\label{fig:lowess-unique-mal-birthyr}
+\label{fig:exposure-by-birth-year}
 \end{figure}
 
 \cref{tab:demo_mal_bool_summ} suggests that exposure to unique malicious websites varies across age groups.\footnote{We group respondents by the age they reached in 2022, the year we observe them, calculated as 2022 minus year of birth.} For individuals under 25, the 75th and 90th percentiles are 3 and 6.5, respectively, higher than for other age groups (25--34, 35--49, 50--64, 65+). Those aged 35--49 have the lowest mean exposure, with 75th and 90th percentiles of two and four unique sites.
 
-More generally, \cref{fig:lowess-unique-mal-birthyr} tracks individuals' exposure to unique malicious websites by birth year to avoid artifacts from binning age groups and offers a more nuanced view \citep{review16yrs}.
+More generally, \cref{fig:exposure-by-birth-year} tracks individuals' exposure to unique malicious websites by birth year to avoid artifacts from binning age groups and offers a more nuanced view \citep{review16yrs}.
 Earlier birth cohorts, particularly those that grew up before the early Internet or digital boom years, show peaks in exposure \citep{simoiu2019told, ic32023}. The steady decrease in exposure and birth year plateaus for those born around when the Internet and digital technology became more mainstream and rose again for the younger cohort who grew up with those technologies. 
-Overall, the demographic most exposed to malicious sites are the very old and the very young, but not dramatically so (note the y-axis scale).\footnote{A winsorized version of \cref{fig:lowess-unique-mal-birthyr} to reduce the influence of outliers influence yields similar conclusions.} 
-The curve down-weights respondents far from it, so it describes the typical respondent. The share visiting any malicious site follows the same pattern, at about 59\% for those born in 1935, 48\% for those born in 1977, and 53\% for those born in 2003. Averages, which depend heavily on the most exposed respondents, differ. Without down-weighting, average exposure is about 1.8 sites for those born in 1935 and 2.6 for those born in 2003, a gap of 0.8 (95\% CI: $-0.5$ to 2.4).
+Overall, the demographic most exposed to malicious sites are the very old and the very young, but not dramatically so (note the y-axis scale).\footnote{A winsorized version of \cref{fig:exposure-by-birth-year} to reduce the influence of outliers influence yields similar conclusions.} 
+The curve down-weights respondents far from it, so it describes the typical respondent. The share visiting any malicious site follows the same pattern, at about \AnyVisitOldest{} for those born in 1935, \AnyVisitMiddle{} for those born in 1977, and \AnyVisitYoungest{} for those born in 2003. Averages, which depend heavily on the most exposed respondents, differ. Without down-weighting, average exposure is about \ExposureOldest{} sites for those born in 1935 and \ExposureYoungest{} for those born in 2003, a gap of \ExposureGap{} (95\% CI: \ExposureGapLower{} to \ExposureGapUpper{}).
 We later examine whether the degree of online presence explains such differences (\cref{sec:reg-differences}).
 
 In \cref{si:alternate-exposure-measures}, we show the broad patterns hold when looking at duration instead of unique visits.
@@ -336,7 +334,7 @@ In \cref{si:alternate-exposure-measures}, we show the broad patterns hold when l
 \caption{The number of unique malicious websites visited by demographic characteristics}
 \label{tab:reg-number-unique-mal}
 \begin{adjustbox}{max width=\textwidth}
-\input{../tabs/demo_differences_ols}
+\input{../tabs/group_differences}
 \end{adjustbox}
 \caption*{\footnotesize Note:
     The dependent variable is the total number of unique malicious websites visited over the month-long period.
@@ -369,7 +367,7 @@ However, the low $R^2$ values (at most 0.100) remind us how little of the variat
 % \addcontentsline{toc}{section}{\nameref{sec:discussion}}
 Combining passively observed browsing data of 1,134 individuals---comprising 4.4 million visits to over 64,000 unique domains in a month---with data from an online service that analyzes URLs for malicious content, we find that 582 of the 1,134 respondents with browsing records (51\%) visited at least one malicious domain. Of these, 363 visited at least two distinct malicious domains.
 
-Visits to malicious sites are shorter than visits to non-malicious sites, though time on a site does not fall steadily with the number of vendors flagging it. Most visitors to malicious sites (73\%) loaded pages on the same malicious domain more than once, and 42\% did so on different days.
+Visits to malicious sites are shorter than visits to non-malicious sites, though time on a site does not fall steadily with the number of vendors flagging it. Most visitors to malicious sites (\RepeatVisitorShare{}) loaded pages on the same malicious domain more than once, and \ReturnVisitorShare{} did so on different days.
 
 Exposure to malicious content is highly skewed. The median individual visits one unique malicious site. At the 95th percentile, the corresponding number is eight.
 Men are more exposed than women. \cite{review16yrs} find that men are better at detecting phishing. While our findings do not contradict theirs, we find that men are more likely to be exposed in the first place to riskier online behavior, even after adjusting for total domain visits, increasing their likelihood of entering malicious sites.
@@ -377,9 +375,9 @@ Racial differences are also notable, with African Americans the most exposed. Af
 Holders of high school diplomas or lower are the most exposed, with a mean of 2.3, while postgraduates are the least exposed, with a mean of 1.4. Our findings align with \cite{policing}, who observe that students and the unemployed, typically overlapping with lower education levels, are more vulnerable. However, our finding on education contradicts studies finding that the more educated are more vulnerable, possibly because of a belief in vulnerability \citep{weems2018, whitty2019, diaz2020}. \cite{diaz2020} find that STEM students are less susceptible, likely because of their technical literacy. Overall, these differences in findings caution against a simplistic view of education and susceptibility.
 
 Lastly, we examine exposure by age and find a nuanced U-shaped relationship.
-The curve in \cref{fig:lowess-unique-mal-birthyr} rises at both ends, particularly for the earliest birth cohorts \citep{review16yrs, ic32023}. This finding is consistent with studies observing that the older demographic is more aggressively targeted and vulnerable, perhaps because of lower digital literacy and higher financial resources \citep{simoiu2019told, whitty2019, simoiu2020targeted, ic32023}.
+The curve in \cref{fig:exposure-by-birth-year} rises at both ends, particularly for the earliest birth cohorts \citep{review16yrs, ic32023}. This finding is consistent with studies observing that the older demographic is more aggressively targeted and vulnerable, perhaps because of lower digital literacy and higher financial resources \citep{simoiu2019told, whitty2019, simoiu2020targeted, ic32023}.
 The youngest demographics' high exposure is also consistent with their more frequent online presence and impulsive behavior \citep{policing}.
-\cite{review16yrs} find mixed evidence from a review of studies on age and susceptibility to phishing. \cref{fig:lowess-unique-mal-birthyr} shows that the relationship between age and exposure is indeed nuanced.
+\cite{review16yrs} find mixed evidence from a review of studies on age and susceptibility to phishing. \cref{fig:exposure-by-birth-year} shows that the relationship between age and exposure is indeed nuanced.
 When we group respondents by age as in \cref{tab:demo_mal_bool_summ}, however, those aged 65 and over visited 1.7 unique malicious sites on average, compared to 2.7 for those under 25.
 The digital environment individuals grow up in might explain their vulnerability to malicious online content.
 As ``digital natives'', those 35 and below are well-versed in online interactions, but this familiarity and propensity for online interactions might also explain increased online risk relative to older cohorts who grew up before the early internet \citep{review16yrs}.
@@ -444,7 +442,7 @@ One possible extension of our study is to examine other forms of online vulnerab
 \caption{Comparison of YouGov sample to the Current Population Survey}
 \label{tab:yg-cps}
 \begin{adjustbox}{max width=\textwidth}
-\input{../tabs/yg_cps}
+\input{../tabs/sample_comparison}
 \end{adjustbox}
 \caption*{
     Percentage of respondents in each group. YouGov is this study's sample in June 2022.
@@ -458,8 +456,8 @@ One possible extension of our study is to examine other forms of online vulnerab
 
 In this appendix, we examine online behavior around malicious versus non-malicious content.
 
-Visits to malicious sites are shorter. On malicious sites, 31\% of visits last one second or less, compared to 21\% on non-malicious sites (\cref{fig:dwelling-time-malicious}). This pattern does not extend to the number of malicious flags: time on a site does not fall steadily as more vendors flag it (\cref{sec:dwelling-time-by-maliciousness}).
-Of the visitors to malicious sites, 73\% loaded pages on the same malicious domain more than once (\cref{sec:singleton}).
+Visits to malicious sites are shorter. On malicious sites, \MaliciousOneSecond{} of visits last one second or less, compared to \CleanOneSecond{} on non-malicious sites (\cref{fig:dwelling-time}). This pattern does not extend to the number of malicious flags: time on a site does not fall steadily as more vendors flag it (\cref{sec:dwelling-time-by-maliciousness}).
+Of the visitors to malicious sites, \RepeatVisitorShare{} loaded pages on the same malicious domain more than once (\cref{sec:singleton}).
 
 We also compute each individual's measure of concentration (Gini coefficient) in domain visits. This measure is generally lower for malicious sites than for non-malicious sites, in part because many people visited just one malicious site (\cref{sec:concentration}).
 
@@ -468,74 +466,41 @@ Finally, a larger share of all malicious visits than of other visits falls betwe
 \subsection{How Good Are People At Detecting a Malicious Site?}\label{sec:dwelling-time}
 % \addcontentsline{toc}{section}{\nameref{sec:dwelling-time}}
 
-If people are good at detecting a malicious site once they are on it, the average and modal dwelling time per visit should be short. To test this, we analyze the duration of 14,795 visits to malicious websites (\cref{fig:dwelling-time-malicious}).
+If people are good at detecting a malicious site once they are on it, the average and modal dwelling time per visit should be short. To test this, we analyze the duration of 14,795 visits to malicious websites (\cref{fig:dwelling-time}).
 
 \begin{figure}[ht]
 \centering
-% First subfigure
-\begin{subfigure}{0.495\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../figs/dwelling-time-malicious-visits-annotated.pdf}
-    \caption{Histogram}
-\end{subfigure}
-\hfill
-% Second subfigure
-\begin{subfigure}{0.495\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../figs/dwelling-time-malicious-visits-CDF-annotated.pdf}
-    \caption{Cumulative distribution}
-\end{subfigure}
+    \includegraphics[width=\textwidth]{../figs/dwelling_time.pdf}
 \caption{
-    Cumulative distribution of dwelling time (in seconds) on malicious websites, based on 14,795 visits.
-    Malicious websites are those with at least two malicious flags.
+    Dwelling time on malicious websites (14,795 visits) and non-malicious websites (4,252,215 visits).
+    Malicious websites have at least two malicious flags. Non-malicious websites have no malicious or suspicious flags.
+    The left panels show the share of visits of each length and the right panel the cumulative share. Visits longer than 90 seconds are not shown.
 }
-\label{fig:dwelling-time-malicious}
+\label{fig:dwelling-time}
 \end{figure}
 
 
-\begin{figure}[ht]
-\centering
-% First subfigure
-\begin{subfigure}{0.495\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../figs/dwelling-time-nonmalicious-visits-annotated.pdf}
-    \caption{Histogram}
-\end{subfigure}
-\hfill
-% Second subfigure
-\begin{subfigure}{0.495\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{../figs/dwelling-time-nonmalicious-visits-CDF-annotated.pdf}
-    \caption{Cumulative distribution}
-\end{subfigure}
-\caption{
-    Cumulative distribution of dwelling time (in seconds) on non-malicious websites, based on 4,252,215 visits.
-    Here, we define non-malicious websites as those with zero malicious flags and zero suspicious flags.
-}
-\label{fig:dwelling-time-nonmalicious}
-\end{figure}
-
-
-Visits of a second or less constitute 31\% of the visits to malicious sites. More than half, 56\%, are five seconds or less. The 90th percentile of the duration of visits to malicious sites is 41 seconds (\cref{fig:dwelling-time-malicious}). Visits to non-malicious sites last longer: 21\% are one second or less, 47\% are five seconds or less, and the 90th percentile is 51 seconds (\cref{fig:dwelling-time-nonmalicious}). A short visit is consistent with recognizing malicious content, but the recorded duration alone cannot tell us why someone left.
+Visits of a second or less constitute \MaliciousOneSecond{} of the visits to malicious sites. More than half, \MaliciousFiveSeconds{}, are five seconds or less. The 90th percentile of the duration of visits to malicious sites is \MaliciousSecondsNinetieth{} seconds (\cref{fig:dwelling-time}). Visits to non-malicious sites last longer: \CleanOneSecond{} are one second or less, \CleanFiveSeconds{} are five seconds or less, and the 90th percentile is \CleanSecondsNinetieth{} seconds (\cref{fig:dwelling-time}). A short visit is consistent with recognizing malicious content, but the recorded duration alone cannot tell us why someone left.
 
 \FloatBarrier
 \subsection{Dwelling Time Does Not Depend on Maliciousness}\label{sec:dwelling-time-by-maliciousness}
 % \addcontentsline{toc}{subsection}{\nameref{sec:dwelling-time-by-maliciousness}}
 
-If people are adept at recognizing malicious content, especially on websites where multiple vendors agree on its maliciousness, they should disengage quicker from these sites, as captured by dwelling times. \cref{fig:kde-maliciousness-duration} does not show this.
+If people are adept at recognizing malicious content, especially on websites where multiple vendors agree on its maliciousness, they should disengage quicker from these sites, as captured by dwelling times. \cref{fig:dwelling-time-by-flags} does not show this.
 
 % - visits/duration against ``maliciousness'' (how many flagged)? if not, most malicious websites should be at the left end of the dist.
 % - just tab malicious flags by dwelling time?
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=\textwidth]{../figs/kde-maliciousness-duration.pdf}
+    \includegraphics[width=\textwidth]{../figs/dwelling_time_by_flags.pdf}
 \caption{
     Distribution of dwelling time (seconds) on websites with at least one malicious flag (n = 94,730 visits).
-    The dotted (dashed) vertical line indicates the median (mean) duration per visit on non-malicious websites (zero malicious and zero suspicious flags, n $\approx$ 4.3 million visits).
-    The graph soft censors at the right tail (at approximately the 95th percentile).
+    Bars cover the middle 50\%, 70\%, and 80\% of visits, diamonds mark medians, and circles mark means.
+    The dotted (dashed) vertical line is the median (mean) duration per visit on non-malicious websites (zero malicious and zero suspicious flags, n $\approx$ 4.3 million visits).
+    Durations are winsorized at the 99th percentile of all visits (293 seconds), and the axis stops at 100 seconds.
 }
-\label{fig:kde-maliciousness-duration}
+\label{fig:dwelling-time-by-flags}
 \end{figure}
 
 \begin{table}[ht] 
@@ -547,7 +512,7 @@ If people are adept at recognizing malicious content, especially on websites whe
 \caption{Duration on websites flagged as malicious}
 \label{tab:maliciousness-duration}
 \begin{adjustbox}{max width=\textwidth}
-\input{../tabs/duration_by_flags}
+\input{../tabs/dwelling_time_by_flags}
 \end{adjustbox}
 \caption*{\footnotesize 
     The table reports the distribution of dwelling time on 94,730 visits to websites with at least one malicious flag by the number of security vendors flagging the website as malicious.
@@ -555,7 +520,7 @@ If people are adept at recognizing malicious content, especially on websites whe
 }
 \end{table}
 
-\cref{fig:kde-maliciousness-duration} summarizes distributions of dwelling time on visits by the number of vendors flagging the site, and \cref{tab:maliciousness-duration} reports the percentiles. Websites flagged by a single vendor---which we do not classify as malicious in the main text---have a median dwelling time of 5 seconds and a 90th percentile of 89 seconds. For websites with two flags (the threshold for classifying as malicious), these fall to 4 and 36 seconds. Beyond two flags there is no steady decline. The median ranges from 1 second at seven flags to 17 seconds at eleven, and the 90th percentile from 20 seconds at seven flags to 100 seconds at nine. Few visits fall in the higher categories, and one person made 251 of the 299 visits at eleven flags, so these percentiles are uncertain.
+\cref{fig:dwelling-time-by-flags} summarizes distributions of dwelling time on visits by the number of vendors flagging the site, and \cref{tab:maliciousness-duration} reports the percentiles. Websites flagged by a single vendor---which we do not classify as malicious in the main text---have a median dwelling time of 5 seconds and a 90th percentile of 89 seconds. For websites with two flags (the threshold for classifying as malicious), these fall to 4 and 36 seconds. Beyond two flags there is no steady decline. The median ranges from 1 second at seven flags to 17 seconds at eleven, and the 90th percentile from 20 seconds at seven flags to 100 seconds at nine. Few visits fall in the higher categories, and one person made \ElevenFlagHeaviest{} of the \ElevenFlagVisits{} visits at eleven flags, so these percentiles are uncertain.
 
 The distributions are right-skewed at every number of flags, indicating that some visits to flagged sites were long. Sites with eight, ten, or eleven flags also have longer median dwelling times than non-malicious sites (6 seconds), so people do not reliably leave the most widely flagged sites sooner.
 
@@ -564,14 +529,14 @@ The distributions are right-skewed at every number of flags, indicating that som
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=.55\textwidth]{../figs/hist-mal-nonmal-prop-singleton-visit-websites.pdf}
+    \includegraphics[width=.55\textwidth]{../figs/one_page_share.pdf}
 \caption{
-    Individuals visiting at least one malicious website ($n=582$) and individuals visiting non-malicious websites ($n=1,134$). For each person, the proportion of singletons is the share of visited domains on which they loaded a single page.
+    Individuals visiting at least one malicious website ($n=582$) and individuals visiting non-malicious websites ($n=1,134$). For each person, the figure shows the share of visited domains on which they loaded a single page.
 }
-\label{fig:hist-mal-nonmal-prop-singleton-visit-websites}
+\label{fig:one-page-share}
 \end{figure}
 
-Of the 582 visitors to malicious sites, 157 (27\%) loaded a single page on each malicious domain they visited (\cref{fig:hist-mal-nonmal-prop-singleton-visit-websites}). The remaining 425 (73\%) loaded more than one page on at least one malicious domain.
+Of the 582 visitors to malicious sites, \OnePageVisitors{} (\OnePageVisitorShare{}) loaded a single page on each malicious domain they visited (\cref{fig:one-page-share}). The remaining \RepeatVisitors{} (\RepeatVisitorShare{}) loaded more than one page on at least one malicious domain.
 
 Several pages can load within one sitting, so we also look at the time between pages. For 268 visitors (46\%), the first and last pages on the same malicious domain were more than 30 minutes apart, and 244 (42\%) visited the same malicious domain on different days.
 
@@ -580,13 +545,13 @@ Several pages can load within one sitting, so we also look at the time between p
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=.55\textwidth]{../figs/hist-mal-nonmal-gini.pdf}
+    \includegraphics[width=.55\textwidth]{../figs/visit_concentration.pdf}
 \caption{
     Visit concentration is measured using the Gini coefficient for malicious and non-malicious websites.
     We count visits by individual and domain.
     Each distribution includes individuals with at least five visits in that category.
 }
-\label{fig:hist-mal-nonmal-gini}
+\label{fig:visit-concentration}
 \end{figure}
 
 We next examine how individual visits are concentrated to a subset of sites. If individuals' visits to malicious websites tend to be concentrated, with most visits directed toward the same malicious website, this suggests habitual behavior. Such patterns may indicate dependence on specific malicious services or repeated engagement with malicious content.
@@ -594,10 +559,10 @@ On the other hand, if visits are spread across multiple domains, this may sugges
 
 These patterns have distinct policy implications. Habitual behavior may require targeted interventions that address dependence on specific sites, such as awareness campaigns or blocking high-risk domains. In contrast, exploratory or accidental behavior necessitates broader efforts to disrupt malicious content distribution networks, improve detection, and educate users on identifying and avoiding harmful websites.
 
-\cref{fig:hist-mal-nonmal-gini} shows the distributions of Gini coefficients for individuals with at least five visits in the respective category.
+\cref{fig:visit-concentration} shows the distributions of Gini coefficients for individuals with at least five visits in the respective category.
 % \footnote{To avoid having small sets of unique websites skewing the measures, we restrict the distributions to those individuals who visited at least five unique malicious and non-malicious websites. The distribution and broad conclusions hold without such restrictions.}
 
-Across all 582 visitors to malicious websites, 48\% have Gini coefficients below 0.1 and 60\% have coefficients below 0.2. Of the 282 with coefficients below 0.1, 219 visited only one malicious site, giving them a coefficient of zero regardless of how often they visited it. Among the 363 who visited multiple malicious sites, 63 (17\%) have coefficients below 0.1. In contrast, non-malicious websites exhibit a markedly different pattern, with only 1.0\% and 1.5\% of individuals having Gini coefficients below 0.1 and 0.2, respectively. For non-malicious websites, 53\% of individuals have a coefficient above 0.8.
+Across all 582 visitors to malicious websites, \LowGiniShare{} have Gini coefficients below 0.1 and \ModestGiniShare{} have coefficients below 0.2. Of the \LowGini{} with coefficients below 0.1, \OneSiteVisitors{} visited only one malicious site, giving them a coefficient of zero regardless of how often they visited it. Among the \SeveralSiteVisitors{} who visited multiple malicious sites, \SeveralSiteLowGini{} (\SeveralSiteLowGiniShare{}) have coefficients below 0.1. In contrast, non-malicious websites exhibit a markedly different pattern, with only \CleanLowGiniShare{} and \CleanModestGiniShare{} of individuals having Gini coefficients below 0.1 and 0.2, respectively. For non-malicious websites, \CleanHighGiniShare{} of individuals have a coefficient above 0.8.
 
 The concentration measure alone cannot tell us whether visits were exploratory, accidental, or habitual. Malicious content suppliers may use multiple landing sites to maximize reach and evade detection \citep{tanaka2017analysis, simoiu2020targeted}.
 
@@ -608,14 +573,14 @@ Visits to non-malicious websites are highly concentrated, possibly reflecting ha
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=.6\textwidth]{../figs/hist-time-of-day-mal-nonmal.pdf}
+    \includegraphics[width=.6\textwidth]{../figs/visits_by_hour.pdf}
 \caption{
     Time of day of visits to malicious and non-malicious websites. Each visit counts equally.
 }
-\label{fig:hist-time-of-day-mal-nonmal}
+\label{fig:visits-by-hour}
 \end{figure}
 
-Lastly, we examine the time of day at which individuals visit malicious websites. Of all visits to malicious websites, 43\% fall during ``private hours'' (7 pm--3 am), compared to 28\% of visits to other websites (\cref{fig:hist-time-of-day-mal-nonmal}). Heavy users drive much of this gap. One person accounts for 14\% of malicious visits, and 81\% of that person's malicious visits fall during private hours. When we instead compute the share for each of the 582 visitors and average across them, private hours account for 30.7\% of malicious visits and 30.2\% of other visits, a difference of 0.5 percentage points (95\% CI: $-2.1$ to 3.2). The typical visitor is thus about as likely to visit malicious sites as other sites during private hours.
+Lastly, we examine the time of day at which individuals visit malicious websites. Of all visits to malicious websites, \MaliciousNight{} fall during ``private hours'' (7 pm--3 am), compared to \CleanNight{} of visits to non-malicious websites (\cref{fig:visits-by-hour}). Heavy users drive much of this gap. One person accounts for \HeaviestShare{} of malicious visits, and \HeaviestNight{} of that person's malicious visits fall during private hours. When we instead compute the share for each of the 582 visitors and average across them, private hours account for \PersonMaliciousNight{} of malicious visits and \PersonCleanNight{} of non-malicious visits, a difference of \PersonNightGap{} percentage points (95\% CI: \PersonNightGapLower{} to \PersonNightGapUpper{}). The typical visitor is thus about as likely to visit malicious sites as other sites during private hours.
 
 \clearpage
 %===============================================================================
@@ -665,7 +630,7 @@ Lastly, we examine the time of day at which individuals visit malicious websites
 \caption{Probability of exposure to malicious websites by demographic characteristics}
 \label{tab:reg-mal-visitor}
 \begin{adjustbox}{max width=\textwidth}
-\input{../tabs/demo_differences_prob_mal_extensive_margin_lpm}
+\input{../tabs/group_differences_any_visit}
 \end{adjustbox}
 \caption*{\footnotesize Note:
     The dependent variable is a dummy for whether the individual ever visited a malicious website during the month-long period.
@@ -685,14 +650,12 @@ Heteroskedasticity-robust standard errors are reported in parentheses.
 
 \begin{figure}[ht]
 \centering
-    \includegraphics[width=\textwidth]{../figs/skewness-comparison-minmax.pdf}
+    \includegraphics[width=\textwidth]{../figs/exposure_skewness.pdf}
 \caption{
-Distribution of Exposure to Malicious and Suspicious Websites.
-This graph presents the exposure to malicious and suspicious websites across percentiles for four metrics: ``Unique malicious sites,'' ``Total visits,'' ``Total time spent,'' and ``Unique suspicious sites.''
-Values are min-max normalized between 0 and 1.
-The plot ``soft-censors'' the upper portion for visual articulation--all points converge to 1 at the 100th percentile.
+Skewness of the four exposure measures across respondents.
+Each line shows a measure's value at every fifth percentile from 0 to 95, as a share of its highest value.
 }
-\label{fig:skewness-comparison-minmax}
+\label{fig:exposure-skewness}
 \end{figure}
 
 

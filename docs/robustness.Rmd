@@ -1,0 +1,65 @@
+```{r, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, results = "asis")
+counted <- function(group) {
+  row <- agreement[agreement$group == group, ]
+  sprintf("%d of %d (%d with a 95%% interval that excludes zero)", row$same, row$n, row$clear)
+}
+```
+<!-- Written by scripts/06_robustness.R from docs/robustness.Rmd; do not edit. -->
+
+# Robustness checks
+
+These checks repeat the comparisons in the paper with other measures and estimators.
+
+| Finding in the paper | Other mean-based measures that agree in direction |
+|:--|:--|
+| Women visit fewer malicious sites than men | `r counted("Women")` |
+| African Americans visit more than White respondents | `r counted("African American")` |
+| People with a postgraduate degree visit fewer than those with high school or less | `r counted("Postgraduate")` |
+| People 65 and over visit fewer than those under 25, given total visits | `r counted("65 and over")` |
+
+Differences at the median are smaller, because half the panel visited one malicious site or none. The averages mostly reflect people with more exposure.
+
+## Group differences with other measures
+
+Each row is one regression with HC1 standard errors. Cells show the difference from the reference group (men, White, high school or less, under 25), adjusted for the other groups, total visits and total visits squared, with a 95% interval.
+
+```{r}
+knitr::kable(group_checks, digits = 2)
+```
+
+## Group differences at the median
+
+Cells show the adjusted difference in medians, with bootstrap standard errors (10,000 replicates). All ten specifications are in [`robustness_median.tex`](../tabs/robustness_median.tex) and [`robustness_median_per_100_visits.tex`](../tabs/robustness_median_per_100_visits.tex).
+
+```{r}
+knitr::kable(median_checks)
+```
+
+## Birth year
+
+The paper's curve down-weights people far from it and describes the typical person. The share visiting any malicious site, which no single person can move much, has the same shape. The averages depend on the most exposed people and are highest for the youngest, with wide intervals. The bottom row uses the paper's smoother with other measures.
+
+![Exposure by birth year, with other measures](../figs/robustness_birth_year.png)
+
+## Whole distributions by group
+
+Each line shows the share of people, or of visits, at or below a value. The last column counts visits to malicious sites.
+
+![Distributions of exposure by group](../figs/robustness_distributions.png)
+
+## What counts as malicious
+
+The paper requires two vendors to flag a domain. Most flagged domains have a single flag:
+
+```{r}
+knitr::kable(vendor_agreement)
+```
+
+Google Safe Browsing, queried later, lists only `r nrow(safe_browsing)` of the visited domains. At least one VirusTotal vendor flagged `r safe_browsing_agreement` of them.
+
+Twenty malicious domains drawn at random, with the vendors' categories:
+
+```{r}
+knitr::kable(domain_sample)
+```
