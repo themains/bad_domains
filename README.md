@@ -44,6 +44,10 @@ On average, men visited more malicious websites than women, African Americans mo
 | 50–64 | 288 | 2.4 | 1 | 2 | 10.0 |
 | 65+ | 268 | 1.7 | 1 | 2 | 7.0 |
 
+#### Malicious websites visited, by birth year
+
+![Average number of malicious websites visited, by birth year](figs/lowess-unique-mal-birthyr-annotated.png)
+
 [^exposure]: A single visit may be enough for a malicious site to cause harm, so we count each domain once per person. A separate analysis measures distinct malicious domains per 100 website visits. Repeat visits count toward total visits without adding another distinct domain.
 
 #### Data
@@ -67,6 +71,10 @@ Place the RealityMine web export and `payloads_json.tar.gz` in `data/`, then run
 * [Time on malicious sites](scripts/11_dwelling_time_malicious_visits.ipynb), [by number of flags](scripts/12_maliciousness_duration.ipynb)
 * [Repeat visits and concentration](scripts/13_singleton_concentration.ipynb)
 * [Time of day](scripts/14_tod.ipynb)
+
+#### Manuscript
+
+* [Source](ms/main.tex). `make ms` compiles it from the files in `tabs/` and `figs/`.
 
 #### Authors
 
