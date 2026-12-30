@@ -143,7 +143,7 @@
 
 \thispagestyle{empty}
 \begin{abstract}
-\noindent Traditional concerns around the digital divide, to do with access to the Internet, have given way to worries about a new digital divide, to do with online safety. By combining passively observed domain-level browsing data for 1,134 of the 1,200 Americans in our sample with data on malicious domains, we assess if women, minorities, the less educated, and older people are more likely to visit malicious websites than their counterparts. We start by looking at the aggregate. Malicious websites make up 1.8\% of the visited domains, with 51\% of the respondents visiting at least one malicious domain during the month-long observation period. Of these visitors, 73\% loaded pages on the same malicious domain more than once. Visits to malicious websites are highly skewed. The median user visited one malicious site, while the 95th percentile visited eight. Moving to questions about the digital divide, men are more exposed than women, visiting 2.3 malicious sites on average vs. 1.6 for women. African Americans are more exposed than others, visiting at least 1.3 more sites on average than people of any other racial group. Education matters, with college degree holders visiting fewer malicious sites than those with less education. Lastly, after adjusting for online presence, we estimate that respondents aged 65 and over visited fewer malicious sites than those under 25, though the estimate is imprecise.
+\noindent Traditional concerns around the digital divide, to do with access to the Internet, have given way to worries about a new digital divide, to do with online safety. By combining passively observed subdomain-level browsing data for 1,134 of the 1,200 Americans in our sample with data on malicious domains, we assess if women, minorities, the less educated, and older people are more likely to visit malicious websites than their counterparts. We start by looking at the aggregate. Malicious websites make up 1.8\% of the visited domains, with 51\% of the respondents visiting at least one malicious domain during the month-long observation period. Of these visitors, 73\% loaded pages on the same malicious domain more than once. Visits to malicious websites are highly skewed. The median user visited one malicious site, while the 95th percentile visited eight. Moving to questions about the digital divide, men are more exposed than women, visiting 2.3 malicious sites on average vs. 1.6 for women. African Americans are more exposed than others, visiting at least 1.3 more sites on average than people of any other racial group. Education matters, with college degree holders visiting fewer malicious sites than those with less education. Lastly, after adjusting for online presence, we estimate that respondents aged 65 and over visited fewer malicious sites than those under 25, though the estimate is imprecise.
 \par\smallskip
 
 \noindent
@@ -294,7 +294,7 @@ At the 75th percentile, African Americans visit three unique malicious sites com
 
 The time spent on malicious websites exhibits similar differences.
 The median time spent on malicious sites is less than a minute for every group, but at the 75th percentile, African Americans and Others spend 3 to 4 minutes, while it is about a minute for all other groups (\cref{tab:demo_mal_minutes_summ}). 
-Overall, African Americans are the most exposed, and the other groups differ little from each other.
+Overall, African Americans are the most exposed, while Asians and Others are the least.
 
 \subsection{Exposure to Malicious Content by Education}\label{sec:educ}
 % \addcontentsline{toc}{subsection}{\nameref{sec:educ}}
@@ -309,17 +309,18 @@ We see a similar pattern for time spent on malicious websites, with a 75th perce
 \centering
     \includegraphics[width=.75\textwidth]{../figs/lowess-unique-mal-birthyr-annotated.pdf}
 \caption{
-Average number of unique malicious websites visited, by birth year.
-    The line is a LOWESS curve (span 0.5) that does not down-weight outliers, so heavy users count in full.
-    The shaded area is the 95\% confidence interval from 1,000 bootstrap samples.
+Relationship between birth year and the number of unique malicious websites visited using a LOWESS curve.
+    The curve down-weights outlying respondents. The shaded area is the 95\% confidence interval from 1,000 bootstrap samples.
 }
 \label{fig:lowess-unique-mal-birthyr}
 \end{figure}
 
 \cref{tab:demo_mal_bool_summ} suggests that exposure to unique malicious websites varies across age groups.\footnote{We group respondents by the age they reached in 2022, the year we observe them, calculated as 2022 minus year of birth.} For individuals under 25, the 75th and 90th percentiles are 3 and 6.5, respectively, higher than for other age groups (25--34, 35--49, 50--64, 65+). Those aged 35--49 have the lowest mean exposure, with 75th and 90th percentiles of two and four unique sites.
 
-\cref{fig:lowess-unique-mal-birthyr} tracks average exposure by birth year, which avoids artifacts from binning age groups. Average exposure is roughly flat among the oldest cohorts, at about 1.8 unique malicious sites for those born before 1957. It is highest for the youngest cohort, at 2.6 sites for those born in 2003.
-The estimates for the youngest are imprecise. The gap between those born in 2003 and those born in 1935 is 0.8 sites (95\% CI: $-0.5$ to 2.4), and much of it rests on one respondent who visited 80 malicious sites. Without this respondent, the estimate for those born in 2003 falls to 2.0.
+More generally, \cref{fig:lowess-unique-mal-birthyr} tracks individuals' exposure to unique malicious websites by birth year to avoid artifacts from binning age groups and offers a more nuanced view \citep{review16yrs}.
+Earlier birth cohorts, particularly those that grew up before the early Internet or digital boom years, show peaks in exposure \citep{simoiu2019told, ic32023}. The steady decrease in exposure and birth year plateaus for those born around when the Internet and digital technology became more mainstream and rose again for the younger cohort who grew up with those technologies. 
+Overall, the demographic most exposed to malicious sites are the very old and the very young, but not dramatically so (note the y-axis scale).\footnote{A winsorized version of \cref{fig:lowess-unique-mal-birthyr} to reduce the influence of outliers influence yields similar conclusions.} 
+The curve down-weights respondents far from it, so it describes the typical respondent. The share visiting any malicious site follows the same pattern, at about 59\% for those born in 1935, 48\% for those born in 1977, and 53\% for those born in 2003. Averages, which depend heavily on the most exposed respondents, differ. Without down-weighting, average exposure is about 1.8 sites for those born in 1935 and 2.6 for those born in 2003, a gap of 0.8 (95\% CI: $-0.5$ to 2.4).
 We later examine whether the degree of online presence explains such differences (\cref{sec:reg-differences}).
 
 In \cref{si:alternate-exposure-measures}, we show the broad patterns hold when looking at duration instead of unique visits.
@@ -375,13 +376,15 @@ Men are more exposed than women. \cite{review16yrs} find that men are better at 
 Racial differences are also notable, with African Americans the most exposed. African Americans have higher exposure (compared to Asian, Hispanic, White, and Other) with a mean of 3.2 and at least 1.3 more unique malicious sites than other races.
 Holders of high school diplomas or lower are the most exposed, with a mean of 2.3, while postgraduates are the least exposed, with a mean of 1.4. Our findings align with \cite{policing}, who observe that students and the unemployed, typically overlapping with lower education levels, are more vulnerable. However, our finding on education contradicts studies finding that the more educated are more vulnerable, possibly because of a belief in vulnerability \citep{weems2018, whitty2019, diaz2020}. \cite{diaz2020} find that STEM students are less susceptible, likely because of their technical literacy. Overall, these differences in findings caution against a simplistic view of education and susceptibility.
 
-Lastly, we find no evidence that older people are more exposed. Those aged 65 and over visited 1.7 unique malicious sites on average, compared to 2.7 for those under 25, and average exposure is roughly flat across the oldest birth cohorts (\cref{fig:lowess-unique-mal-birthyr}).
-Other studies observe that older people are more aggressively targeted and more vulnerable, perhaps because of lower digital literacy and higher financial resources \citep{simoiu2019told, whitty2019, simoiu2020targeted, ic32023}. We measure visits to malicious sites, which can differ from both targeting and victimization.
-The youngest group's higher average exposure is consistent with their more frequent online presence and impulsive behavior \citep{policing}.
-\cite{review16yrs} find mixed evidence from a review of studies on age and susceptibility to phishing.
+Lastly, we examine exposure by age and find a nuanced U-shaped relationship.
+The curve in \cref{fig:lowess-unique-mal-birthyr} rises at both ends, particularly for the earliest birth cohorts \citep{review16yrs, ic32023}. This finding is consistent with studies observing that the older demographic is more aggressively targeted and vulnerable, perhaps because of lower digital literacy and higher financial resources \citep{simoiu2019told, whitty2019, simoiu2020targeted, ic32023}.
+The youngest demographics' high exposure is also consistent with their more frequent online presence and impulsive behavior \citep{policing}.
+\cite{review16yrs} find mixed evidence from a review of studies on age and susceptibility to phishing. \cref{fig:lowess-unique-mal-birthyr} shows that the relationship between age and exposure is indeed nuanced.
+When we group respondents by age as in \cref{tab:demo_mal_bool_summ}, however, those aged 65 and over visited 1.7 unique malicious sites on average, compared to 2.7 for those under 25.
 The digital environment individuals grow up in might explain their vulnerability to malicious online content.
 As ``digital natives'', those 35 and below are well-versed in online interactions, but this familiarity and propensity for online interactions might also explain increased online risk relative to older cohorts who grew up before the early internet \citep{review16yrs}.
 Once we adjust for demographics and online presence, the youngest group has the highest estimated exposure, though the age differences are imprecise.
+While these prior works find contradictory patterns around age and exposure, our findings suggest a non-linear relationship.
 
 
 \subsection{Limitations}\label{sec:limitations}
@@ -398,7 +401,7 @@ Another concern with our measurement is that we code content at a domain level. 
 \section{Conclusion}
 Our study leverages unique data by combining 4.4 million passively observed visits in a natural setting with data on malicious domains, reporting several observations around exposure to malicious content. Over half the participants are exposed to malicious content during the observation period. Even after normalizing for online presence, exposure is uneven across demographics. These findings highlight the new form of digital divide where certain demographics are more vulnerable.
 
-Our sample closely resembles the adult population in the Current Population Survey for the same year, apart from overrepresenting the South and underrepresenting the West. Moreover, we observe these individuals over a month using passively tracked domain-level browsing data, capturing exposure to malicious content through more authentic online browsing behavior in a natural setting than possible with self-reported surveys or crime reports, which often underrepresent incidences of online malicious content due to underreporting.
+Our sample closely resembles the adult population in the Current Population Survey for the same year, apart from overrepresenting the South and underrepresenting the West. Moreover, we observe these individuals over a month using passively tracked subdomain-level browsing data, capturing exposure to malicious content through more authentic online browsing behavior in a natural setting than possible with self-reported surveys or crime reports, which often underrepresent incidences of online malicious content due to underreporting.
 One possible extension of our study is to examine other forms of online vulnerabilities, such as those relating to modern tracking technologies that compromise users' online privacy and that are precursors to unethical use of personal data.
 
 

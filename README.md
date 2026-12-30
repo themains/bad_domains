@@ -46,7 +46,7 @@ On average, men visited more malicious websites than women, African Americans mo
 
 #### Malicious websites visited, by birth year
 
-![Average number of malicious websites visited, by birth year](figs/lowess-unique-mal-birthyr-annotated.png)
+![Malicious websites visited by the typical respondent, by birth year](figs/lowess-unique-mal-birthyr-annotated.png)
 
 [^exposure]: A single visit may be enough for a malicious site to cause harm, so we count each domain once per person. A separate analysis measures distinct malicious domains per 100 website visits. Repeat visits count toward total visits without adding another distinct domain.
 
