@@ -70,6 +70,12 @@ jn: ## Launch jupyter notebook in venv
 	fi
 
 
+.PHONY: ms
+ms: ## Compile the manuscript
+	@echo "==> $@"
+	cd ms && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+
+
 ########################################################################
 # Other utilities
 ########################################################################
