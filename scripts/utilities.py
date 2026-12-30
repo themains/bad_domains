@@ -43,7 +43,7 @@ import json
 import os
 import re
 from datetime import datetime, timedelta
-from typing import Any, Dict, Iterable, List, Optional, Union, Tuple
+from typing import Any, Dict, List, Optional, Union, Tuple
 
 try:
     import cairosvg
@@ -65,48 +65,15 @@ from PIL import Image
 import statsmodels.api as sm
 
 
-def save_mpl_fig(
-    savepath: str, formats: Optional[Iterable[str]] = None, dpi: Optional[int] = None
-) -> None:
-    """Save matplotlib figures to ../output.
+def save_mpl_fig(savepath: str, png: bool = False) -> None:
+    """Save the current figure as a PDF.
 
-    Will handle saving in png and in pdf automatically using the same file stem.
-
-    Parameters
-    ----------
-    savepath: str
-        Name of file to save to. No extensions.
-    formats: Array-like
-        List containing formats to save in. (By default 'png' and 'pdf' are saved).
-        Do a:
-            plt.gcf().canvas.get_supported_filetypes()
-        or:
-            plt.gcf().canvas.get_supported_filetypes_grouped()
-        To see the Matplotlib-supported file formats to save in.
-        (Source: https://stackoverflow.com/a/15007393)
-    dpi: int
-        DPI for saving in png.
-
-    Returns
-    -------
-    None
+    Set png=True only for figures shown in the README, which cannot display PDFs.
     """
-    # Save pdf
-    plt.savefig(f"{savepath}.pdf", dpi=None, bbox_inches="tight", pad_inches=0)
-
-    # save png
-    plt.savefig(f"{savepath}.png", dpi=dpi, bbox_inches="tight", pad_inches=0)
-
-    # Save additional file formats, if specified
-    if formats:
-        for format in formats:
-            plt.savefig(
-                f"{savepath}.{format}",
-                dpi=None,
-                bbox_inches="tight",
-                pad_inches=0,
-            )
-    return None
+    options = {"bbox_inches": "tight", "pad_inches": 0}
+    plt.savefig(f"{savepath}.pdf", **options)
+    if png:
+        plt.savefig(f"{savepath}.png", **options)
 
 
 def split_dataframe(dataframe: pd.DataFrame, chunk_size: int) -> list:
@@ -994,6 +961,7 @@ def plot_lowess_with_ci(
     font_label: int = 22,
     font_tick: int = 19,
     font_annot: int = 24,
+    png: bool = False,
 ) -> None:
     """
     Plot a bootstrapped LOWESS curve with 95% confidence intervals and optional cohort annotations.
@@ -1114,4 +1082,4 @@ def plot_lowess_with_ci(
             plt.axvline(x=birth_year, color="grey", linestyle="--", lw=1.5)
 
     # Save
-    save_mpl_fig(save_path)
+    save_mpl_fig(save_path, png=png)
