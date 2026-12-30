@@ -1024,7 +1024,7 @@ def plot_lowess_with_ci(
         x_sample = x[sample_idx]
         y_sample = y[sample_idx]
         lowess_sample = sm.nonparametric.lowess(
-            y_sample, x_sample, frac=frac, return_sorted=True
+            y_sample, x_sample, frac=frac, it=0, return_sorted=True
         )
         lowess_interp = np.interp(x, lowess_sample[:, 0], lowess_sample[:, 1])
         lowess_boots.append(lowess_interp)
