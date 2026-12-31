@@ -1,0 +1,39 @@
+Package: baddomains
+Type: Project
+Title: Bad Domains: Exposure to Malicious Content Online
+Version: 2.0.0
+Authors@R: c(
+    person("Lucas", "Shen", role = "aut"),
+    person("Gaurav", "Sood", role = c("aut", "cre")))
+Description: Analyses and manuscript for a study that joins a month of web
+    browsing by a national panel to VirusTotal verdicts on the domains they
+    visited, and compares exposure to malicious sites across groups.
+Encoding: UTF-8
+Imports:
+    arrow,
+    cli,
+    dplyr,
+    fixest,
+    forcats,
+    ggdist,
+    ggplot2,
+    jsonlite,
+    kableExtra,
+    knitr,
+    modelsummary,
+    patchwork,
+    purrr,
+    quantreg,
+    readr,
+    rprojroot,
+    scales,
+    stringr,
+    tibble,
+    tidyr
+Suggests:
+    lintr,
+    renv,
+    styler,
+    testthat,
+    withr
+Config/testthat/edition: 3

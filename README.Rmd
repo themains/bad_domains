@@ -1,0 +1,74 @@
+```{r, include = FALSE}
+knitr::opts_chunk$set(echo = FALSE, results = "asis")
+```
+<!-- Written by scripts/07_readme.R from README.Rmd; do not edit README.md. -->
+
+### [Bad Domains: Exposure to Malicious Content Online](https://doi.org/10.1080/1369118X.2026.2665253)
+
+Traditional concerns about the digital divide have been exacerbated by concerns about safety. In this paper, we use passively observed browsing data from YouGov and domain classifications from [VirusTotal](https://www.virustotal.com/) to study how exposure to malicious websites varies by gender, race, education, and age. Of the 1,200 Americans in the June 2022 sample, 1,134 had browsing records.
+
+We classify a domain as malicious if at least two security vendors flag it as malicious. Our primary measure of exposure is the number of distinct malicious domains each person visited during the month.[^exposure]
+
+In all, **`r round(100 * mean(exposure$malicious_sites > 0))`% of respondents (`r sum(exposure$malicious_sites > 0)` of `r format(nrow(exposure), big.mark = ",")`)** visited at least one malicious domain. Exposure was highly skewed. The median user visited one such domain. The number rose to two at the 75th percentile, eight at the 95th, and 16 at the 99th.
+
+#### Exposure to malicious and suspicious websites
+
+```{r}
+exposure |>
+  tidyr::pivot_longer(dplyr::all_of(names(outcome_labels)), names_to = "outcome") |>
+  summarize_distribution(value, percentiles, .by = outcome) |>
+  dplyr::transmute(`Measure per person` = unname(outcome_labels[outcome]), Mean, Median = p50, p75, p95, p99) |>
+  knitr::kable(digits = 1)
+```
+
+A visit is one page with a recorded domain in the RealityMine web export. The separate desktop and mobile exports summarize sessions whose pages are already in the web export. The journal article combines all three, so its visit and time figures are higher (a mean of 21 visits and 14 minutes on malicious sites). The number of distinct sites is the same either way.
+
+#### Number of unique malicious websites visited, by demographic group
+
+On average, men visited more malicious websites than women, African Americans more than other racial and ethnic groups, and people with less education more than those with a college or postgraduate degree. The mean was highest for respondents under 25 and lowest for those aged 35–49. The [regressions](tabs/group_differences.tex) adjust for total visits.
+
+```{r}
+exposure |>
+  tidyr::pivot_longer(
+    dplyr::all_of(group_terms),
+    names_to = "group", values_to = "level", values_transform = as.character
+  ) |>
+  summarize_distribution(malicious_sites, percentiles, .by = c(group, level)) |>
+  arrange_groups(exposure) |>
+  dplyr::transmute(
+    Group = dplyr::if_else(duplicated(group), "", paste0("**", group, "**")),
+    Level = stringr::str_replace(level, "--", "\u2013"),
+    Respondents = N, Mean, Median = p50, p75, p95
+  ) |>
+  knitr::kable(digits = 1)
+```
+
+#### Malicious websites visited, by birth year
+
+![Malicious websites visited by the typical respondent, by birth year](figs/exposure_by_birth_year.png)
+
+[^exposure]: A single visit may be enough for a malicious site to cause harm, so we count each domain once per person. The robustness checks include distinct malicious domains per 100 visits. Repeat visits count toward total visits without adding another distinct domain.
+
+#### Robustness
+
+The [robustness checks](docs/robustness.md) repeat the comparisons with other measures and estimators, including those not in the paper.
+
+#### Data
+
+* [YouGov browsing data on Harvard Dataverse](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/VIV4TS)
+* [VirusTotal responses on Harvard Dataverse](https://doi.org/10.7910/DVN/GMNP04), queried with the notebooks in [this commit](https://github.com/themains/bad_domains/tree/9ae3e944e127/scripts)
+* [`data/domains.parquet`](data/domains.parquet): vendor flags and categories read from those responses
+* [`data/cps_2022.csv.gz`](data/cps_2022.csv.gz): Current Population Survey extract from [IPUMS](https://cps.ipums.org/)
+* [`data/gsb_results_domains.csv`](data/gsb_results_domains.csv) and [`data/gsb_results_subdomains.csv`](data/gsb_results_subdomains.csv): Google Safe Browsing results
+
+#### Reproduce
+
+1. Build the browsing tables with [yougovbrowsing](https://github.com/themains/yougovbrowsing), cloned beside this repository. To keep them elsewhere, set `YOUGOV_BROWSING_DATA` to their folder.
+2. Put `payloads_json.tar.gz` from Dataverse in `data/`.
+3. Run `make restore`, then `make paper`.
+
+`Rscript scripts/99_run_all.R` runs the numbered scripts in `scripts/`; adding stage numbers, such as `3 4`, runs only those. Functions are in `R/`. The manuscript is [`ms/main.tex`](ms/main.tex), and `make manuscript` compiles it from the saved tables and figures.
+
+#### Authors
+
+Lucas Shen and Gaurav Sood
