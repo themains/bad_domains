@@ -1,3 +1,8 @@
+options(
+  modelsummary_factory_latex_tabular = "kableExtra",
+  modelsummary_format_numeric_latex = "plain"
+)
+
 label_level <- function(x) dplyr::coalesce(unname(level_labels[as.character(x)]), as.character(x))
 table_file <- function(name) project_file("tabs", paste0(name, ".tex"))
 
@@ -61,25 +66,18 @@ model_terms <- function(data) {
 }
 
 write_models <- function(models, name, data, digits = 3) {
-  statistics <- list(
-    list(raw = "r.squared", clean = "R$^2$", fmt = 3),
-    list(raw = "nobs", clean = "Observations", fmt = \(n) format(n, big.mark = ","))
-  )
-  cells <- modelsummary::modelsummary(
+  table <- modelsummary::modelsummary(
     models,
-    output = "data.frame", fmt = digits,
-    coef_map = model_terms(data), gof_map = statistics,
-    stars = c("$^{c}$" = 0.10, "$^{b}$" = 0.05, "$^{a}$" = 0.01)
+    output = "latex_tabular", fmt = digits, escape = FALSE,
+    coef_map = model_terms(data),
+    gof_map = list(
+      list(raw = "r.squared", clean = "R$^2$", fmt = 3),
+      list(raw = "nobs", clean = "Observations", fmt = \(n) format(n, big.mark = ","))
+    ),
+    stars = c("$^{c}$" = 0.10, "$^{b}$" = 0.05, "$^{a}$" = 0.01),
+    align = paste0("l", strrep("r", length(models)))
   )
-  # Name each term once, beside its estimate and above its standard error.
-  cells$term[cells$statistic == "std.error"] <- ""
-  cells[c("term", names(models))] |>
-    kableExtra::kbl(
-      format = "latex", booktabs = TRUE, escape = FALSE, linesep = "",
-      align = c("l", rep("r", length(models))), col.names = c("", names(models))
-    ) |>
-    kableExtra::row_spec(sum(cells$part == "estimates"), hline_after = TRUE) |>
-    writeLines(table_file(name))
+  writeLines(table, table_file(name))
 }
 
 write_macros <- function(values) {
